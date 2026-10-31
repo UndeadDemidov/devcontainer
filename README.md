@@ -13,10 +13,10 @@ This repository contains ready-to-use Docker images specifically configured for 
 
 ## Available Images
 
-### Ansible Core 2.18.0 (macOS)
-- **Path**: `ansible/core-2.18.0/macos/`
-- **Base**: Ubuntu 22.04
-- **Python**: 3.12
+### Ansible Core 2.21.5 (macOS)
+- **Path**: `ansible/core-2.21.5/macos/`
+- **Base**: Ubuntu 26.04
+- **Python**: 3.14
 - **Package Manager**: UV (10-100x faster than pip)
 - **Tools**: ansible-core, ansible-lint, ansible-navigator
 - **Additional Features**: ansible-ctx, cdp, aliases
@@ -25,16 +25,16 @@ This repository contains ready-to-use Docker images specifically configured for 
 
 You can download the pre-built images directly from GitHub Container Registry (GHCR):
 
-### Ansible Core 2.18.0 (macOS)
+### Ansible Core 2.21.5 (macOS)
 ```bash
-docker pull ghcr.io/undeaddemidov/devcontainer-core-2.18.0/macos
+docker pull ghcr.io/undeaddemidov/devcontainer-core-2.21.5/macos
 ```
 
 Or use it directly in your `devcontainer.json`:
 ```json
 {
   "name": "Ansible Development",
-  "image": "ghcr.io/undeaddemidov/devcontainer-core-2.18.0/macos"
+  "image": "ghcr.io/undeaddemidov/devcontainer-core-2.21.5/macos"
 }
 ```
 
@@ -53,7 +53,7 @@ Or use it directly in your `devcontainer.json`:
 ```json
 {
   "name": "Ansible Development",
-  "image": "ghcr.io/undeaddemidov/devcontainer-core-2.18.0/macos"
+  "image": "ghcr.io/undeaddemidov/devcontainer-core-2.21.5/macos"
 }
 ```
 
@@ -62,7 +62,7 @@ Or build from source:
 {
   "name": "Ansible Development",
   "build": {
-    "dockerfile": "../ansible/core-2.18.0/macos/Dockerfile"
+    "dockerfile": "../ansible/core-2.21.5/macos/Dockerfile"
   },
   "customizations": {
     "vscode": {
