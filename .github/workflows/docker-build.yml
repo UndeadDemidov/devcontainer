@@ -4,12 +4,14 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'ansible/**'
+      - 'Dockerfile'
+      - '[!.]*/**'
       - '.github/workflows/docker-build.yml'
   pull_request:
     branches: [ main, master ]
     paths:
-      - 'ansible/**'
+      - 'Dockerfile'
+      - '[!.]*/**'
       - '.github/workflows/docker-build.yml'
   workflow_dispatch:
 
@@ -28,8 +30,14 @@ jobs:
       - name: Find Dockerfiles
         id: find
         run: |
-          # Находим все Dockerfile в папке ansible
-          dockerfiles=$(find ansible -name "Dockerfile" -type f)
+          # Dockerfile во всех папках, кроме скрытых
+          dockerfiles=$(
+            find . -mindepth 1 \
+              \( -type d -name '.*' -prune \) -o \
+              \( -type f -name Dockerfile -print \) \
+            | sed 's|^\./||' \
+            | sort
+          )
           
           # Преобразуем пути в JSON массив
           paths_json=$(echo "$dockerfiles" | jq -R -s -c 'split("\n")[:-1]')
@@ -68,14 +76,14 @@ jobs:
       - name: Generate image name
         id: image-name
         run: |
-          # Получаем путь к Dockerfile (например: ansible/core-2.18.0/macos/Dockerfile)
+          # Получаем путь к Dockerfile (например: hitmaker/2.5.1/scratch/Dockerfile)
           dockerfile_path="${{ matrix.dockerfile }}"
+          dockerfile_path="${dockerfile_path#./}"
           
           # Убираем /Dockerfile из пути
           dir_path=$(dirname "$dockerfile_path")
           
-          # Убираем префикс 'ansible/' и формируем имя образа
-          # Из ansible/core-2.18.0/macos получаем core-2.18.0/macos
+          # ansible/* сохраняет прежние имена образов без префикса ansible/
           image_suffix=$(echo "$dir_path" | sed 's|^ansible/||')
           
           # Формируем полное имя образа
