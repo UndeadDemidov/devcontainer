@@ -5,13 +5,13 @@ on:
     branches: [ main, master ]
     paths:
       - 'Dockerfile'
-      - '[!.]*/**'
+      - '*/**'
       - '.github/workflows/docker-build.yml'
   pull_request:
     branches: [ main, master ]
     paths:
       - 'Dockerfile'
-      - '[!.]*/**'
+      - '*/**'
       - '.github/workflows/docker-build.yml'
   workflow_dispatch:
 
