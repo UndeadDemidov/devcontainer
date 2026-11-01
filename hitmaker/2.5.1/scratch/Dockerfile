@@ -4,10 +4,9 @@
 
 FROM golang:1.26.8-alpine AS build
 
-RUN apk add --no-cache ca-certificates
-
 ARG VERSION=2.5.1
 
+RUN apk add --no-cache ca-certificates
 RUN mkdir -p /out/home \
     && CGO_ENABLED=0 GOBIN=/out \
         go install -trimpath \
