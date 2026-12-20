@@ -38,7 +38,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libonig5 \
         git-crypt \
         sshpass \
-        gnupg \
     && rm -rf /var/lib/apt/lists/* \
     && usermod -u ${USER_UID} ${USERNAME} \
     && usermod -g ${USER_GID} ${USERNAME} \
@@ -46,14 +45,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && chown -R ${USER_UID}:${USER_GID} /home/${USERNAME} \
     && printf '%s\n' 'vscode ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/nopasswd \
     && chmod 0440 /etc/sudoers.d/nopasswd \
-    && chmod +x /home/vscode/ansible-ctx.sh /home/vscode/aliases.sh /home/vscode/cdp.sh \
+    && chmod +x /home/vscode/ansible-ctx.sh /home/vscode/aliases.sh /home/vscode/cdp.sh /home/vscode/ssa.sh \
     && printf '%s\n' \
         'source /home/vscode/ansible-ctx.sh' \
         'source /home/vscode/aliases.sh' \
         'source /home/vscode/cdp.sh' \
+        'source /home/vscode/ssa.sh' \
         | tee -a /home/${USERNAME}/.bashrc /home/${USERNAME}/.zshrc > /dev/null \
     && runuser -u ${USERNAME} -- git config --global --add safe.directory /workspace
 
 USER ${USERNAME}
 
-CMD ["/bin/bash"]
+CMD ["/bin/zsh"]

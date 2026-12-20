@@ -26,4 +26,4 @@ if [ -n "$ZSH_VERSION" ]; then
     app() { 
         ansible-playbook playbooks/"$@"
     }
-fi 
+fi
